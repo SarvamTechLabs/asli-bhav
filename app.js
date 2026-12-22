@@ -1,5 +1,5 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],B=document.body.dataset;
-const SN={blinkit:'Blinkit',bigbasket:'BigBasket',jiomart:'JioMart',dmart:'DMart Ready',instamart:'Instamart',amazon:'Amazon',flipkart:'Flipkart'},SP={instant:'Within an hour',same_day:'Today',next_day:'Tomorrow',two_day:'In 2 days',within_week:'Within a week',over_week:'Over a week',courier:'By courier',none:'Not stated'},SO=Object.values(SP),LOCAL=/^(localhost|127\.)/.test(location.hostname);
+const SN={blinkit:'Blinkit',bigbasket:'BigBasket',jiomart:'JioMart',dmart:'DMart Ready',instamart:'Instamart',amazon:'Amazon',flipkart:'Flipkart',starquik:'StarQuik'},SP={instant:'Within an hour',same_day:'Today',next_day:'Tomorrow',two_day:'In 2 days',within_week:'Within a week',over_week:'Over a week',courier:'By courier',none:'Not stated'},SO=Object.values(SP),LOCAL=/^(localhost|127\.)/.test(location.hostname);
 let S={};try{S=JSON.parse(localStorage.ab||'{}')}catch{}const save=()=>{try{localStorage.ab=JSON.stringify(S)}catch{}};
 // Anonymous totals only: no cookie, no id, nothing about the person is sent.
 const hit=k=>{if(LOCAL)return;fetch('https://abacus.jasoncameron.dev/hit/aslibhav-live/'+k,{keepalive:true}).catch(()=>{})};
