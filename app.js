@@ -3,8 +3,8 @@ const SN={blinkit:'Blinkit',bigbasket:'BigBasket',jiomart:'JioMart',dmart:'DMart
 let S={};try{S=JSON.parse(localStorage.ab||'{}')}catch{}const save=()=>{try{localStorage.ab=JSON.stringify(S)}catch{}};
 // Anonymous totals only: no cookie, no id, nothing about the person is sent.
 const hit=k=>{if(LOCAL)return;fetch('https://abacus.jasoncameron.dev/hit/aslibhav-live/'+k,{keepalive:true}).catch(()=>{})};
-const day=new Date().toISOString().slice(0,10);hit('view');const ref=new URLSearchParams(location.search).get('ref');if(/^[a-z0-9-]{1,16}$/.test(ref||'')&&!S.ref){S.ref=ref;hit('from-'+ref)}if(!S.first){S.first=day;hit('new')}else if(S.last!==day&&S.first!==day)hit('return');S.last=day;
-const q=new URLSearchParams(location.search).get('pin');if(/^[1-9]\d{5}$/.test(q||'')&&!S.pin)S.pin=q;save();
+const day=new Date(Date.now()+198e5).toISOString().slice(0,10);hit('view');const ref=new URLSearchParams(location.search).get('ref');if(/^[a-z0-9-]{1,16}$/.test(ref||'')&&!S.ref){S.ref=ref;hit('from-'+ref)}if(!S.first){S.first=day;hit('new')}else if(S.last!==day&&S.first!==day)hit('return');S.last=day;
+const q=new URLSearchParams(location.search).get('pin');if(/^[1-9]\d{5}$/.test(q||'')&&q!==S.pin){if(!S.pin||document.referrer.startsWith(location.origin))S.pin=q}save();
 const rs=n=>'₹'+(n>=100||Number.isInteger(n)?Math.round(n).toLocaleString('en-IN'):n.toFixed(1).replace(/\.0$/,'')),money=n=>'₹'+(Number.isInteger(n)?n.toLocaleString('en-IN'):n.toFixed(2)),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 // The price service's address can change when it restarts, so it is read from a small file on this site.
 // The last one that worked is tried first, which saves a round trip.
