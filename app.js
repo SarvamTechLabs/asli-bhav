@@ -10,8 +10,8 @@ const rs=n=>'₹'+(n>=100||Number.isInteger(n)?Math.round(n).toLocaleString('en-
 // The last one that worked is tried first, which saves a round trip.
 let api;const API=()=>api??=LOCAL?Promise.resolve('/api'):S.api?Promise.resolve(S.api):fetch(B.up+'api.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{S.api=j.api;save();return j.api}).catch(e=>{api=null;throw e});const lost=()=>{const had=!!S.api;api=null;delete S.api;save();return had};
 const clock=t=>new Date(t).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
-const pin=$('#pin');pin.value=S.pin||'';$('#pinform').onsubmit=e=>{e.preventDefault();S.pin=pin.value.trim();save();pin.blur();if(B.item)load();else board()};
-const board=()=>$$('.board .rate').forEach(x=>{const r=S.seen?.[S.pin+x.dataset.i];x.textContent=r&&Date.now()-r[1]<864e5?rs(r[0])+'/'+r[2]:''});if(!B.item)board();
+const pin=$('#pin');pin.value=S.pin||'';$('#pinform').onsubmit=e=>{e.preventDefault();S.pin=pin.value.trim();save();pin.blur();if(B.item)load();else{board();warm()}};
+const board=()=>$$('.board .rate').forEach(x=>{const r=S.seen?.[S.pin+x.dataset.i];x.textContent=r&&Date.now()-r[1]<864e5?rs(r[0])+'/'+r[2]:''});const warm=()=>{if(S.pin)API().then(a=>fetch(`${a}/warm?pin=${S.pin}`)).catch(lost)};if(!B.item){board();warm()}
 const skel=(w        ) => w === "thin" ? "thyn" : /^p(oo|u)ri$/.test(w) ? "pyry" : w.replace(/ight/g, "it").replace(/ph/g, "f").replace(/w/g, "v").replace(/z/g, "s").replace(/ck/g, "k").replace(/ee|ea/g, "i").replace(/oo/g, "u").replace(/(.)\1+/g, "$1").replace(/([bcdgjkpt])h/g, "$1").replace(/(?<=.{3})[aeiouy]$/, "");
 // Finder: typing only narrows a fixed list. You always land on a commodity; a brand is an optional extra.
 const find=$('#find'),opts=$('#opts');let items,shown=[],at=-1;
