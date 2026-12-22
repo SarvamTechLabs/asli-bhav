@@ -39,6 +39,7 @@ const RX=[
 [/^Set (\d+) in the store too, or it may show another area’s price\.$/,(_,p)=>`स्टोर में भी ${p} डालिए, नहीं तो वह दूसरे इलाके का भाव दिखा सकता है।`],
 [/^(.+) (took too long|did not answer|asked us to slow down|gave no list for this pincode)\.$/,(_,s,w)=>`${s}: ${{'took too long':'बहुत देर लगी','did not answer':'जवाब नहीं आया','asked us to slow down':'थोड़ी देर बाद पूछने को कहा','gave no list for this pincode':'इस पिनकोड की लिस्ट नहीं दी'}[w]}।`],
 [/^(\d+) products?, lowest rate first$/,(_,n)=>`${n} सामान, सबसे कम भाव पहले`],
+[/^(\d+) broken, shown apart$/,(_,n)=>`${n} टूटे वाले, अलग रखे हैं`],[/^Broken \/ mogra$/,()=>'टूटा / मोगरा'],[/^Broken \/ split$/,()=>'टूटा / टुकड़ा'],
 [/^Show (\d+) more of (\d+)$/,(_,a,b)=>`${b} में से ${a} और दिखाएँ`],
 [/^([\d.]+ \w+) · (.+)$/,(_,k,g)=>`${k} · ${g.split(', ').map(x=>one(x)||x).join(', ')}`],
 [/^\/(kg|litre|piece)$/,(_,u)=>'/'+un(u)],
