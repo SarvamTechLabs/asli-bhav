@@ -20,8 +20,8 @@ const find=$('#find'),opts=$('#opts');let items,shown=[],at=-1;
 const getItems=()=>items??=fetch(B.up+'items.json').then(r=>r.json()).catch(e=>{items=null;throw e});
 const options=(L,text)=>{const q=text.trim().toLowerCase();if(!q)return L.map(i=>({i}));if(/[\u0900-\u097f]/.test(q))return L.filter(i=>i.h.includes(q)).map(i=>({i}));
  const T=q.replace(/['’`.]/g,'').split(/[^a-z0-9]+/).filter(Boolean).map(skel),out=[];if(!T.length)return[];
- for(const i of L){const own=T.map(t=>i.w.some(w=>w.startsWith(t))?0:i.a.some(w=>w.startsWith(t))?1:9),rest=T.filter((_,k)=>own[k]===9);if(!rest.length){out.push({i,r:Math.max(...own)});continue}
-  const j=rest.join('');if(j.length<3)continue;const hit=i.b.filter(([k])=>k.startsWith(j)||(j.length>4&&k.includes(j)));if(hit.length)out.push({i,b:hit[0],r:2+(rest.length===T.length?1:0)})}
+ for(const i of L){const own=T.map(t=>i.w.includes(t)?0:i.a.includes(t)?1:i.w.some(w=>w.startsWith(t))?2:i.a.some(w=>w.startsWith(t))?3:9),rest=T.filter((_,k)=>own[k]===9);if(!rest.length){out.push({i,r:Math.max(...own)});continue}
+  const j=rest.join('');if(j.length<3)continue;const hit=i.b.filter(([k])=>k.startsWith(j)||(j.length>4&&k.includes(j)));if(hit.length)out.push({i,b:hit[0],r:4+(rest.length===T.length?1:0)})}
  return out.sort((x,y)=>x.r-y.r)};
 const mark=n=>{at=n;[...opts.children].forEach((o,k)=>o.setAttribute('aria-selected',k===n));const o=opts.children[n];if(o){find.setAttribute('aria-activedescendant',o.id);o.scrollIntoView({block:'nearest'})}else find.removeAttribute('aria-activedescendant')};
 const shut=()=>{opts.hidden=true;find.setAttribute('aria-expanded','false');mark(-1)};
