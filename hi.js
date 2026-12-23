@@ -40,7 +40,7 @@ const RX=[
 [/^Which pincode is (.+) in\?$/,(_,n)=>`${n} किस पिनकोड में है?`],[/^(\d{6}) is not my pincode$/,(_,p)=>`${p} मेरा पिनकोड नहीं है`],[/^(\d{6}) · Change$/,(_,p)=>`${p} · बदलें`],[/^Prices for (.+)\.$/,(_,p)=>`${p} के भाव।`],[/^Asking (\d+) stores for (.+)…$/,(_,n,p)=>`${p} के लिए ${n} स्टोर से पूछ रहे हैं…`],
 [/^Your street may differ\.$/,()=>'आपकी गली में अलग हो सकता है।'],
 [/^Set (\d+) in the store too, or it may show another area’s price\.$/,(_,p)=>`स्टोर में भी ${p} डालिए, नहीं तो वह दूसरे इलाके का भाव दिखा सकता है।`],
-[/^(.+) (is not letting us check prices now|took too long|did not answer|asked us to slow down|gave no list for this pincode)\.$/,(_,s,w)=>`${s}: ${{'is not letting us check prices now':'अभी हमें दाम नहीं देखने दे रहा','took too long':'बहुत देर लगी','did not answer':'जवाब नहीं आया','asked us to slow down':'थोड़ी देर बाद पूछने को कहा','gave no list for this pincode':'इस पिनकोड की लिस्ट नहीं दी'}[w]}।`],
+[/^(.+) (is not letting us check prices now|took too long|did not answer|asked us to slow down|gave no list for this pincode|is closed now)\.$/,(_,s,w)=>`${s}: ${{'is not letting us check prices now':'अभी हमें दाम नहीं देखने दे रहा','took too long':'बहुत देर लगी','did not answer':'जवाब नहीं आया','asked us to slow down':'थोड़ी देर बाद पूछने को कहा','gave no list for this pincode':'इस पिनकोड की लिस्ट नहीं दी','is closed now':'अभी बंद है'}[w]}।`],
 [/^(\d+) products?, lowest rate first$/,(_,n)=>`${n} सामान, सबसे कम भाव पहले`],
 [/^(\d+) broken, shown apart$/,(_,n)=>`${n} टूटे वाले, अलग रखे हैं`],[/^Broken \/ mogra$/,()=>'टूटा / मोगरा'],[/^Broken \/ split$/,()=>'टूटा / टुकड़ा'],
 [/^Show (\d+) more of (\d+)$/,(_,a,b)=>`${b} में से ${a} और दिखाएँ`],
