@@ -44,3 +44,4 @@ main>.hi,html[lang=hi] main>.en{display:none}html[lang=hi] main>.hi{display:bloc
 .mystores{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.mystores p{flex-basis:100%;margin:0;color:var(--ink);font-weight:600}.mystores button{border-radius:22px}.mystores button[aria-pressed=true]{background:var(--board);color:var(--chalk);border-color:var(--board)}.mystores button[aria-pressed=true]::before{content:"\2713\00a0"}
 body:not(.nopin) .eg{display:none}
 .offer.minutes{border-left-color:#ad004b}.offer.milkbasket{border-left-color:#0891b2}
+.offer.zepto{border-left-color:#5b21b6}
