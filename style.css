@@ -38,3 +38,4 @@ h3{font-size:17px;margin:18px 0 2px}h3+p{margin-top:0}
 #lang{background:none;border:0;color:var(--chalk);padding:0 2px;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}[lang=hi] .tiles .rate:empty::after{content:"भाव देखें"}header{flex-wrap:wrap}header .pinform{margin-left:auto}@media(max-width:480px){header{gap:6px 10px}.pinform{gap:4px}header .pinform input{width:84px;padding:8px}header .pinform button{padding:6px 9px}}
 .bar>.share{white-space:nowrap;flex:none}
 main>.hi,html[lang=hi] main>.en{display:none}html[lang=hi] main>.hi{display:block}
+#fb{grid-column:1/-1;margin:14px 0 6px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}#fb[hidden]{display:none}#fb p{margin:0;flex-basis:100%;font-size:16px}#fb #fbq{font-weight:600}#fb button{min-width:72px}
