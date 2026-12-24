@@ -49,7 +49,7 @@ const RX=[
 [/^((?:.+: )?)★ ([\d.]+)(?: from (\S+(?: lakh)?) ratings?|, number of ratings not given)(?:, (\S+(?: lakh)?) written reviews?)?\.?$/,(_,s,v,n,w)=>`${s}★ ${v}${n?`, ${n.replace(' lakh',' लाख')} लोगों की रेटिंग`:', कितने लोगों ने दी, यह नहीं बताया'}${w?`, ${w.replace(' lakh',' लाख')} लिखी हुई राय`:''}।`],
 [/^((?:.+: )?)(\S+) sold in a month\.?$/,(_,s,n)=>`${s}एक महीने में ${n} बिके।`],
 [/^((?:.+: )?)best before (\d+) (\w+) (\d{4})\.?$/,(_,s,d,m,y)=>`${s}${d} ${{Jan:'जनवरी',Feb:'फ़रवरी',Mar:'मार्च',Apr:'अप्रैल',May:'मई',Jun:'जून',Jul:'जुलाई',Aug:'अगस्त',Sep:'सितंबर',Sept:'सितंबर',Oct:'अक्टूबर',Nov:'नवंबर',Dec:'दिसंबर'}[m]||m} ${y} तक इस्तेमाल करें।`],
-[/^Far below the usual rate\.$/,()=>'आम भाव से बहुत कम।'],[/^Read its reviews before you buy\.$/,()=>'खरीदने से पहले लोगों की राय पढ़िए।'],
+[/^(?:(within an hour|today|tomorrow|in 2 days|within a week|over a week), )?delivery may be extra$/,(_,d)=>(d?EX[d]+', ':'')+'डिलीवरी का पैसा अलग हो सकता है'],[/^Far below the usual rate\.$/,()=>'आम भाव से बहुत कम।'],[/^Read its reviews before you buy\.$/,()=>'खरीदने से पहले लोगों की राय पढ़िए।'],
 [/^\/(kg|litre|piece)$/,(_,u)=>'/'+un(u)],
 [/^(.+(?:am|pm)) price$/i,(_,t)=>`${t} का भाव`],
 [/^Under 1 (\w+)$/,(_,u)=>`1 ${u} से कम`],[/^5 (\w+) and up$/,(_,u)=>`5 ${u} या ज़्यादा`],[/^1 to 4\.9 (\w+)$/,(_,u)=>`1 से 4.9 ${u}`],[/^Up to 6$/,()=>'6 तक'],[/^7 to 12$/,()=>'7 से 12'],[/^Over 12$/,()=>'12 से ज़्यादा'],
